@@ -1,0 +1,8 @@
+.expense-datepicker .rdp-root {
+  --rdp-accent-color: #916f2d;
+  --rdp-accent-background-color: #f4efe3;
+  --rdp-day-width: clamp(29px, calc((100vw - 100px) / 7), 44px);
+  --rdp-day-height: 44px;
+  --rdp-day_button-width: var(--rdp-day-width);
+  --rdp-day_button-height: 42px;
+}

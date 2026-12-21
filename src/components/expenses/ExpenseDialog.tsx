@@ -2,6 +2,7 @@
 import { Dialog } from 'radix-ui'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { DatePicker } from '@/components/ui/date-picker'
 import { toDateInputValue } from '@/lib/expenseDate'
 import type { ExpenseDetails, ExpenseRow } from '@/types/expense'
 
@@ -29,12 +30,12 @@ function getNumber(data: FormData, name: string): number | null {
 export function ExpenseDialog({ row, onSave, onClose, onRestoreFocus }: ExpenseDialogProps) {
   const [error, setError] = useState('')
   const initialDate = toDateInputValue(row?.particulars ?? '')
+  const [date, setDate] = useState(initialDate)
   const previousDescription = initialDate ? '' : (row?.particulars ?? '')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
-    const date = String(data.get('date') ?? '')
     const particulars = date || previousDescription
 
     const details: ExpenseDetails = {
@@ -86,12 +87,13 @@ export function ExpenseDialog({ row, onSave, onClose, onRestoreFocus }: ExpenseD
           <form onSubmit={handleSubmit} className="mt-5 grid gap-4" onChange={() => setError('')}>
             <div className="grid gap-2">
               <label htmlFor="expense-date" className="text-sm font-medium">Date</label>
-              <input
+              <DatePicker
                 id="expense-date"
-                name="date"
-                type="date"
-                defaultValue={initialDate}
-                className={inputClassName}
+                value={date}
+                onChange={(value) => {
+                  setDate(value)
+                  setError('')
+                }}
               />
               {previousDescription && (
                 <p className="text-sm text-muted-foreground wrap-anywhere">
