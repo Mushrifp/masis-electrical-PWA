@@ -19,7 +19,7 @@ export function BillTemplate({ draft, ref }: { draft: BillDraft; ref?: Ref<HTMLE
   return (
     <article ref={ref} className="bill-template" aria-label="MASIS ELECTRICAL bill">
       <header className="bill-header">
-        <img src={logo} alt="MASIS ELECTRICAL logo" className="bill-logo" width={166} height={168} />
+        <img src={logo} alt="MASIS ELECTRICAL logo" className="bill-logo" width={166} height={166} />
         <div className="bill-company">
           <h1>{COMPANY.name}</h1>
           <p className="bill-company-address">{COMPANY.address}</p>

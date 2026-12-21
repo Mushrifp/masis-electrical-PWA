@@ -1,5 +1,6 @@
 ﻿import { useState } from 'react'
 import { Toast } from 'radix-ui'
+import logo from '@/assets/masis-logo.png'
 import { BillPreview } from '@/components/bill/BillPreview'
 import { PwaUpdateNotice } from '@/components/PwaUpdateNotice'
 import { CustomerDetails } from '@/components/bill/CustomerDetails'
@@ -70,17 +71,20 @@ function App() {
     <Toast.Provider duration={3500} swipeDirection="right">
       <div className="min-h-svh">
         <header className="border-b-4 border-[#b48b40] bg-[#242321] text-white">
-          <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-5 sm:px-8 sm:py-6">
-            <div>
-              <p className="text-sm font-semibold tracking-[0.13em] text-[#e4be72]">
-                Bill Generator
-              </p>
-              <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
-                MASIS ELECTRICAL
-              </h1>
-              <p className="text-sm font-semibold tracking-[0.13em] text-[#e4be72]">
-                cherumukku
-              </p>
+          <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-5 sm:gap-4 sm:px-8 sm:py-6">
+            <div className="flex min-w-0 items-center gap-2.5 sm:gap-4">
+              <img src={logo} alt="" width={80} height={80} className="size-14 shrink-0 rounded-full object-contain sm:size-20" />
+              <div className="min-w-0">
+                <p className="text-xs font-semibold tracking-[0.1em] text-[#e4be72] sm:text-sm">
+                  Bill Generator
+                </p>
+                <h1 className="mt-1 text-lg leading-tight font-semibold tracking-tight sm:text-3xl">
+                  MASIS ELECTRICAL
+                </h1>
+                <p className="mt-0.5 text-xs font-semibold tracking-[0.1em] text-[#e4be72] sm:text-sm">
+                  cherumukku
+                </p>
+              </div>
             </div>
             <ResetBillDialog onConfirm={resetBill} />
           </div>
