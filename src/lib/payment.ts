@@ -7,7 +7,7 @@ export function calculatePaymentSummary(rows: ExpenseRow[], received: string) {
 
   return {
     subtotal: Number.isFinite(subtotal) ? subtotal : null,
-    remainingBalance: Number.isFinite(remainingBalance) ? remainingBalance : null,
+    remainingBalance: Number.isFinite(remainingBalance) ? Math.max(0, remainingBalance) : null,
   }
 }
 
