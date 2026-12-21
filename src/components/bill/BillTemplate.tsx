@@ -46,11 +46,11 @@ export function BillTemplate({ draft, ref }: { draft: BillDraft; ref?: Ref<HTMLE
         <table className="bill-table">
           <colgroup>
             <col style={{ width: '13.2%' }} />
-            <col style={{ width: '26.7%' }} />
-            <col style={{ width: '12%' }} />
-            <col style={{ width: '13.9%' }} />
-            <col style={{ width: '17.9%' }} />
-            <col style={{ width: '16.3%' }} />
+            <col style={{ width: '20%' }} />
+            <col style={{ width: '13.5%' }} />
+            <col style={{ width: '15.4%' }} />
+            <col style={{ width: '19.9%' }} />
+            <col style={{ width: '18%' }} />
           </colgroup>
           <thead>
             <tr>
