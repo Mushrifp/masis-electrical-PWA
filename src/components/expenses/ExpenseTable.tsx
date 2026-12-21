@@ -71,31 +71,29 @@ export function ExpenseTable({ rows, onAdd, onEdit, onDelete }: ExpenseTableProp
       </div>
 
       <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Expense table">
-        <table className="w-full min-w-[620px] border-y text-left text-sm">
+        <table className="w-full min-w-[680px] table-fixed border-y text-center text-sm">
           <thead className="bg-[#f7f6f3] text-[#55534e]">
             <tr>
-              <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap sm:pl-6">SL No.</th>
-              <th scope="col" className="w-px px-2 py-3 font-semibold whitespace-nowrap">Date</th>
-              <th scope="col" className="w-px px-2 py-3 text-right font-semibold whitespace-nowrap">Quantity</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Rate</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Amount</th>
-              <th scope="col" className="px-3 py-3 text-right font-semibold">Total</th>
+              <th scope="col" className="w-[10%] px-2 py-3 font-semibold whitespace-nowrap">SL No.</th>
+              <th scope="col" className="w-[18%] px-3 py-3 font-semibold">Date</th>
+              <th scope="col" className="w-[13%] px-3 py-3 font-semibold">Quantity</th>
+              <th scope="col" className="w-[13%] px-3 py-3 font-semibold">Rate</th>
+              <th scope="col" className="w-[14%] px-3 py-3 font-semibold">Amount</th>
+              <th scope="col" className="w-[15%] px-3 py-3 font-semibold">Total</th>
               {rows.length > 0 && (
-                <th scope="col" className="sticky right-0 border-l bg-[#f7f6f3] px-3 py-3 text-center font-semibold">Actions</th>
+                <th scope="col" className="sticky right-0 w-[17%] border-l bg-[#f7f6f3] px-3 py-3 font-semibold">Actions</th>
               )}
             </tr>
           </thead>
           <tbody>
             {rows.map((row, index) => (
               <tr key={row.id} className="border-t">
-                <td className="px-4 py-3 align-top tabular-nums sm:pl-6">{index + 1}</td>
-                <td className="w-px px-2 py-3 align-top">
-                  <span className="block w-max max-w-[110px] whitespace-pre-wrap wrap-anywhere">{formatExpenseDate(row.particulars) || '—'}</span>
-                </td>
-                <td className="w-px px-2 py-3 text-right align-top tabular-nums whitespace-nowrap">{row.quantity ?? '—'}</td>
-                <td className="px-3 py-3 text-right align-top tabular-nums">{row.rate ?? '—'}</td>
-                <td className="px-3 py-3 text-right align-top tabular-nums">{row.amount ?? '—'}</td>
-                <td className="px-3 py-3 text-right align-top font-medium tabular-nums">{row.total ?? '—'}</td>
+                <td className="px-2 py-3 align-top tabular-nums">{index + 1}</td>
+                <td className="px-3 py-3 align-top whitespace-pre-wrap wrap-anywhere">{formatExpenseDate(row.particulars) || '—'}</td>
+                <td className="px-3 py-3 align-top tabular-nums wrap-anywhere">{row.quantity ?? '—'}</td>
+                <td className="px-3 py-3 align-top tabular-nums wrap-anywhere">{row.rate ?? '—'}</td>
+                <td className="px-3 py-3 align-top tabular-nums wrap-anywhere">{row.amount ?? '—'}</td>
+                <td className="px-3 py-3 align-top font-medium tabular-nums wrap-anywhere">{row.total ?? '—'}</td>
                 <td className="sticky right-0 border-l bg-card px-2 py-1.5 align-top">
                   <div className="flex justify-center gap-1">
                     <Button
