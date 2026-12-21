@@ -72,11 +72,14 @@ function App() {
           <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-5 sm:px-8 sm:py-6">
             <div>
               <p className="text-sm font-semibold tracking-[0.13em] text-[#e4be72]">
-                MASIS ELECTRICAL
+                Bill Generator
               </p>
               <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">
-                Bill Generator
+                MASIS ELECTRICAL
               </h1>
+              <p className="text-sm font-semibold tracking-[0.13em] text-[#e4be72]">
+                cherumukku
+              </p>
             </div>
             <ResetBillDialog onConfirm={resetBill} />
           </div>
