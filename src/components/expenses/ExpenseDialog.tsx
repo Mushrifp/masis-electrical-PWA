@@ -2,6 +2,7 @@
 import { Dialog } from 'radix-ui'
 import { X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { toDateInputValue } from '@/lib/expenseDate'
 import type { ExpenseDetails, ExpenseRow } from '@/types/expense'
 
 interface ExpenseDialogProps {
@@ -27,11 +28,14 @@ function getNumber(data: FormData, name: string): number | null {
 
 export function ExpenseDialog({ row, onSave, onClose, onRestoreFocus }: ExpenseDialogProps) {
   const [error, setError] = useState('')
+  const initialDate = toDateInputValue(row?.particulars ?? '')
+  const previousDescription = initialDate ? '' : (row?.particulars ?? '')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
-    const particulars = String(data.get('particulars') ?? '').trim()
+    const date = String(data.get('date') ?? '')
+    const particulars = date || previousDescription
 
     const details: ExpenseDetails = {
       particulars,
@@ -49,7 +53,7 @@ export function ExpenseDialog({ row, onSave, onClose, onRestoreFocus }: ExpenseD
     }
 
     if (!particulars && numbers.every((value) => value === null)) {
-      setError('Enter a description or an expense value before saving.')
+      setError('Select a date or enter an expense value before saving.')
       return
     }
 
@@ -71,7 +75,7 @@ export function ExpenseDialog({ row, onSave, onClose, onRestoreFocus }: ExpenseD
             {row ? 'Edit Expense' : 'Add Expense'}
           </Dialog.Title>
           <Dialog.Description className="mt-1 text-sm text-muted-foreground">
-            Enter the particulars and any applicable expense values.
+            Select the work date and enter any applicable expense values.
           </Dialog.Description>
           <Dialog.Close asChild>
             <Button type="button" variant="ghost" aria-label="Close dialog" className="absolute top-3 right-3 size-11">
@@ -81,15 +85,19 @@ export function ExpenseDialog({ row, onSave, onClose, onRestoreFocus }: ExpenseD
 
           <form onSubmit={handleSubmit} className="mt-5 grid gap-4" onChange={() => setError('')}>
             <div className="grid gap-2">
-              <label htmlFor="expense-particulars" className="text-sm font-medium">Particulars</label>
-              <textarea
-                id="expense-particulars"
-                name="particulars"
-                rows={3}
-                defaultValue={row?.particulars ?? ''}
-                placeholder="Description or date"
-                className={inputClassName + ' resize-y'}
+              <label htmlFor="expense-date" className="text-sm font-medium">Date</label>
+              <input
+                id="expense-date"
+                name="date"
+                type="date"
+                defaultValue={initialDate}
+                className={inputClassName}
               />
+              {previousDescription && (
+                <p className="text-sm text-muted-foreground wrap-anywhere">
+                  Previous entry: {previousDescription}. Select a date to replace it.
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-2 gap-3">

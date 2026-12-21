@@ -2,6 +2,7 @@ import logo from '@/assets/masis-logo.png'
 import type { Ref } from 'react'
 import { COMPANY } from '@/constants/company'
 import { calculatePaymentSummary, formatPaymentAmount } from '@/lib/payment'
+import { formatExpenseDate } from '@/lib/expenseDate'
 import type { BillDraft } from '@/types/bill'
 import './BillTemplate.css'
 
@@ -54,7 +55,7 @@ export function BillTemplate({ draft, ref }: { draft: BillDraft; ref?: Ref<HTMLE
           <thead>
             <tr>
               <th scope="col">Sl No.</th>
-              <th scope="col">Particulars</th>
+              <th scope="col">Date</th>
               <th scope="col" className="bill-gold-cell">Qty</th>
               <th scope="col" className="bill-gold-cell">Rate</th>
               <th scope="col" className="bill-gold-cell">Amount</th>
@@ -65,7 +66,7 @@ export function BillTemplate({ draft, ref }: { draft: BillDraft; ref?: Ref<HTMLE
             {rows.map((row, index) => (
               <tr key={row.id}>
                 <td>{index + 1}</td>
-                <td>{row.particulars}</td>
+                <td>{formatExpenseDate(row.particulars)}</td>
                 <td>{row.quantity ?? ''}</td>
                 <td>{row.rate ?? ''}</td>
                 <td>{row.amount ?? ''}</td>

@@ -1,6 +1,7 @@
 ﻿import { useRef, useState } from 'react'
 import { ClipboardList, Pencil, Plus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { formatExpenseDate } from '@/lib/expenseDate'
 import { ExpenseDialog } from './ExpenseDialog'
 import { DeleteExpenseDialog } from './DeleteExpenseDialog'
 import type { ExpenseDetails, ExpenseRow } from '@/types/expense'
@@ -74,7 +75,7 @@ export function ExpenseTable({ rows, onAdd, onEdit, onDelete }: ExpenseTableProp
           <thead className="bg-[#f7f6f3] text-[#55534e]">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap sm:pl-6">SL No.</th>
-              <th scope="col" className="min-w-40 px-3 py-3 font-semibold">Particulars</th>
+              <th scope="col" className="min-w-40 px-3 py-3 font-semibold">Date</th>
               <th scope="col" className="px-3 py-3 text-right font-semibold">Quantity</th>
               <th scope="col" className="px-3 py-3 text-right font-semibold">Rate</th>
               <th scope="col" className="px-3 py-3 text-right font-semibold">Amount</th>
@@ -88,7 +89,7 @@ export function ExpenseTable({ rows, onAdd, onEdit, onDelete }: ExpenseTableProp
             {rows.map((row, index) => (
               <tr key={row.id} className="border-t">
                 <td className="px-4 py-3 align-top tabular-nums sm:pl-6">{index + 1}</td>
-                <td className="px-3 py-3 align-top whitespace-pre-wrap wrap-anywhere">{row.particulars || '—'}</td>
+                <td className="px-3 py-3 align-top whitespace-pre-wrap wrap-anywhere">{formatExpenseDate(row.particulars) || '—'}</td>
                 <td className="px-3 py-3 text-right align-top tabular-nums">{row.quantity ?? '—'}</td>
                 <td className="px-3 py-3 text-right align-top tabular-nums">{row.rate ?? '—'}</td>
                 <td className="px-3 py-3 text-right align-top tabular-nums">{row.amount ?? '—'}</td>
