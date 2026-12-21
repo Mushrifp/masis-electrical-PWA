@@ -11,7 +11,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'prompt',
-      injectRegister: 'script',
+      injectRegister: 'auto',
       manifest: {
         id: '/',
         name: 'MASIS ELECTRICAL Bill Generator',

@@ -1,6 +1,7 @@
 ﻿import { useState } from 'react'
 import { Toast } from 'radix-ui'
 import { BillPreview } from '@/components/bill/BillPreview'
+import { PwaUpdateNotice } from '@/components/PwaUpdateNotice'
 import { CustomerDetails } from '@/components/bill/CustomerDetails'
 import { PaymentSummary } from '@/components/bill/PaymentSummary'
 import { ResetBillDialog } from '@/components/bill/ResetBillDialog'
@@ -86,6 +87,7 @@ function App() {
         </header>
 
         <main className="mx-auto flex max-w-5xl flex-col gap-5 px-4 py-6 sm:gap-6 sm:px-8 sm:py-8">
+          <PwaUpdateNotice />
           {storageError && (
             <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-medium text-destructive">
               {storageError}
