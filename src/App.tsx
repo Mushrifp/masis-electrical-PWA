@@ -4,6 +4,7 @@ import logo from '@/assets/masis-logo.png'
 import { BillPreview } from '@/components/bill/BillPreview'
 import { PwaUpdateNotice } from '@/components/PwaUpdateNotice'
 import { CustomerDetails } from '@/components/bill/CustomerDetails'
+import { DateRangeExpenses } from '@/components/bill/DateRangeExpenses'
 import { PaymentSummary } from '@/components/bill/PaymentSummary'
 import { ResetBillDialog } from '@/components/bill/ResetBillDialog'
 import { ExpenseTable } from '@/components/expenses/ExpenseTable'
@@ -108,6 +109,7 @@ function App() {
           <div className="flex justify-end pb-4">
             <BillPreview draft={draft} onNotify={notify} />
           </div>
+          <DateRangeExpenses onNotify={notify} />
         </main>
       </div>
       <Notification notification={notification} />

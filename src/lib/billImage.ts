@@ -1,4 +1,4 @@
-export async function createBillImage(element: HTMLElement): Promise<File> {
+export async function createBillImage(element: HTMLElement, fileName = 'masis-electrical-bill.png'): Promise<File> {
   const { toBlob } = await import('html-to-image')
   await document.fonts.ready
   await Promise.all(Array.from(element.querySelectorAll('img'), (image) => image.decode()))
@@ -18,7 +18,7 @@ export async function createBillImage(element: HTMLElement): Promise<File> {
 
   if (!blob || blob.size === 0) throw new Error('Bill image could not be created.')
 
-  return new File([blob], 'masis-electrical-bill.png', { type: 'image/png' })
+  return new File([blob], fileName, { type: 'image/png' })
 }
 
 export function downloadBillImage(file: File) {
