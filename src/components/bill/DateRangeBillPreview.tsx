@@ -8,12 +8,12 @@ import { BillImagePreview } from './BillImagePreview'
 
 interface DateRangeBillPreviewProps {
   draft: DateRangeBillDraft
+  grandTotal: number
   onNotify: (message: string, kind: NotificationMessage['kind']) => void
 }
 
-export function DateRangeBillPreview({ draft, onNotify }: DateRangeBillPreviewProps) {
+export function DateRangeBillPreview({ draft, grandTotal, onNotify }: DateRangeBillPreviewProps) {
   const { range, rows } = draft
-  const grandTotal = rows.reduce((total, row) => total + sumExpenseAmounts(row.amounts), 0)
 
   const renderBill = useCallback((ref: Ref<HTMLElement>) => (
     <article ref={ref} aria-label="MASIS ELECTRICAL date range bill" className="min-h-[806px] w-[892px] bg-white text-[#171717]">

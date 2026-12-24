@@ -16,6 +16,7 @@ import { ResetBillDialog } from './ResetBillDialog'
 export function DateRangeExpenses({ onNotify }: { onNotify: (message: string, kind: NotificationMessage['kind']) => void }) {
   const { draft, storageError, updateDraft, resetDraft } = useDateRangeBillDraft()
   const { range, rows } = draft
+  const grandTotal = rows.reduce((total, row) => total + sumExpenseAmounts(row.amounts), 0)
   const [datesOpen, setDatesOpen] = useState(false)
   const [rowOpen, setRowOpen] = useState(false)
   const [rowFormVersion, setRowFormVersion] = useState(0)
@@ -177,8 +178,15 @@ export function DateRangeExpenses({ onNotify }: { onNotify: (message: string, ki
         </tbody>
       </table>
 
+      <div role="status" className="flex items-baseline justify-between gap-3 border-t bg-[#f7f6f3] px-4 py-4 sm:px-6">
+        <span className="font-semibold">Grand Total</span>
+        <span className="min-w-0 text-right text-lg font-bold tabular-nums wrap-anywhere">
+          {Number.isFinite(grandTotal) ? formatDateRangeAmount(grandTotal) : '—'}
+        </span>
+      </div>
+
       <div className="flex justify-end border-t p-4 sm:p-6">
-        <DateRangeBillPreview draft={draft} onNotify={onNotify} />
+        <DateRangeBillPreview draft={draft} grandTotal={grandTotal} onNotify={onNotify} />
       </div>
 
       {editingRow && (
